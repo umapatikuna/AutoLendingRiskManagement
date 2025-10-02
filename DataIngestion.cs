@@ -6,8 +6,8 @@ namespace AutoLendingRiskManagement
 {
     public class DataIngestion
     {
-        // Generate static data for 10,000 accounts
-        public List<LoanData> GenerateStaticData(int count = 10000)
+        // Generate static data for 10,00,000 accounts
+        public List<LoanData> GenerateStaticData(int count = 1000000)
         {
             var baseRecords = new List<LoanData>
             {
