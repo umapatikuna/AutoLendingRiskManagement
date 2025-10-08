@@ -33,19 +33,19 @@ namespace AutoLendingRiskManagement
                 new LoanData { CreditScore = 790, Income = 100000, LoanAmount = 17000, LoanTermMonths = 36, DebtToIncomeRatio = 0.2f, EmploymentYears = 8, HasCollateral = 1, PreviousDefault = 0, VehicleAge = 1, InterestRate = 4.0f, WillDefault = false }
             };
 
-            var data = new List<LoanData>();
+            var Data = new List<LoanData>();
             for (int i = 0; i < count; i++)
             {
                 // Cycle through base records and apply slight deterministic variations
                 var baseRecord = baseRecords[i % baseRecords.Count];
-                var variation = (float)((i % 10) * 0.01); // Small variation to add diversity
+                var variation = (float)((i % 10) * 1.51); // Small variation to add diversity
                 var loan = new LoanData
                 {
-                    CreditScore = Math.Max(300, Math.Min(850, baseRecord.CreditScore + variation * 10)),
-                    Income = baseRecord.Income + variation * 1000,
-                    LoanAmount = baseRecord.LoanAmount + variation * 500,
-                    LoanTermMonths = baseRecord.LoanTermMonths + (i % 3),
-                    DebtToIncomeRatio = Math.Max(0, Math.Min(1, baseRecord.DebtToIncomeRatio + variation * 0.05f)),
+                    CreditScore = Math.Max(300, Math.Min(650, baseRecord.CreditScore + variation * 10)),
+                    Income = baseRecord.Income + variation * 10000,
+                    LoanAmount = baseRecord.LoanAmount + variation * 5000,
+                    LoanTermMonths = baseRecord.LoanTermMonths + (i % 6),
+                    DebtToIncomeRatio = Math.Max(0, Math.Min(1, baseRecord.DebtToIncomeRatio + variation * 0.25f)),
                     EmploymentYears = Math.Max(0, baseRecord.EmploymentYears + variation),
                     HasCollateral = baseRecord.HasCollateral,
                     PreviousDefault = baseRecord.PreviousDefault,
@@ -57,10 +57,10 @@ namespace AutoLendingRiskManagement
                 // Adjust WillDefault based on deterministic risk logic
                 double riskScore = (850 - loan.CreditScore) / 550.0 + loan.DebtToIncomeRatio + (loan.PreviousDefault);
                 loan.WillDefault = riskScore > 0.7; // Fixed threshold for determinism
-                data.Add(loan);
+                Data.Add(loan);
             }
 
-            return data;
+            return Data;
         }
     }
 }
