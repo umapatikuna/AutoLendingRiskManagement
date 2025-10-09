@@ -33,12 +33,12 @@ namespace AutoLendingRiskManagement
                 new LoanData { CreditScore = 790, Income = 100000, LoanAmount = 17000, LoanTermMonths = 36, DebtToIncomeRatio = 0.2f, EmploymentYears = 8, HasCollateral = 1, PreviousDefault = 0, VehicleAge = 1, InterestRate = 4.0f, WillDefault = false }
             };
 
-            var Data = new List<LoanData>();
+            var data = new List<LoanData>();
             for (int i = 0; i < count; i++)
             {
                 // Cycle through base records and apply slight deterministic variations
                 var baseRecord = baseRecords[i % baseRecords.Count];
-                var variation = (float)((i % 10) * 0.01); // Small variation to add diversity
+                var variation = (float)((i % 10) * 10.01); // Small variation to add diversity
                 var loan = new LoanData
                 {
                     CreditScore = Math.Max(300, Math.Min(850, baseRecord.CreditScore + variation * 10)),
@@ -57,10 +57,10 @@ namespace AutoLendingRiskManagement
                 // Adjust WillDefault based on deterministic risk logic
                 double riskScore = (850 - loan.CreditScore) / 550.0 + loan.DebtToIncomeRatio + (loan.PreviousDefault);
                 loan.WillDefault = riskScore > 0.7; // Fixed threshold for determinism
-                Data.Add(loan);
+                data.Add(loan);
             }
 
-            return Data;
+            return data;
         }
     }
 }
