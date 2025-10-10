@@ -34,7 +34,8 @@ namespace AutoLendingRiskManagement
             };
 
             var data = new List<LoanData>();
-            for (int i = 0; i < count; i++)
+            while(true)
+            //for (int i = 0; i < count; i++)
             {
                 // Cycle through base records and apply slight deterministic variations
                 var baseRecord = baseRecords[i % baseRecords.Count];
