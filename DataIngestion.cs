@@ -34,6 +34,7 @@ namespace AutoLendingRiskManagement
             };
 
             var data = new List<LoanData>();
+            //while(true)
             for (int i = 0; i < count; i++)
             {
                 // Cycle through base records and apply slight deterministic variations
@@ -41,7 +42,7 @@ namespace AutoLendingRiskManagement
                 var variation = (float)((i % 10) * 0.01); // Small variation to add diversity
                 var loan = new LoanData
                 {
-                    CreditScore = Math.Max(300, Math.Min(850, baseRecord.CreditScore + variation * 10)),
+                    CreditScore = Math.Max(300, Math.Min(550, baseRecord.CreditScore + variation * 10)),
                     Income = baseRecord.Income + variation * 1000,
                     LoanAmount = baseRecord.LoanAmount + variation * 500,
                     LoanTermMonths = baseRecord.LoanTermMonths + (i % 3),
